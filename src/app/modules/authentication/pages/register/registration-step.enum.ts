@@ -1,5 +1,0 @@
-export enum RegistrationStep {
-  EMAIL = 'EMAIL',
-  PASSWORD = 'PASSWORD',
-  EMAIL_VERIFICATION = 'EMAIL_VERIFICATION'
-}

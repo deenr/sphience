@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { UserRole } from '@shared/models/user/enums/user-role.enum';
 import { LocalStorageService } from './local-storage.service';
 
@@ -6,12 +6,10 @@ import { LocalStorageService } from './local-storage.service';
   providedIn: 'root'
 })
 export class UserRoleService {
-  private readonly userRoleSignal = signal<UserRole>(this.localStorageService.getItem(LocalStorageService.USER_ROLE) as UserRole);
-
   public constructor(private readonly localStorageService: LocalStorageService) {}
 
   public getCurrentRole(): UserRole {
-    return this.userRoleSignal();
+    return this.localStorageService.getItem(LocalStorageService.USER_ROLE) as UserRole;
   }
 
   public hasPermission(permissions: UserRole[]): boolean {

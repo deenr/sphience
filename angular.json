@@ -15,7 +15,7 @@
       "prefix": "app",
       "architect": {
         "build": {
-          "builder": "@ngx-env/builder:browser",
+          "builder": "@angular-devkit/build-angular:browser",
           "options": {
             "outputPath": "dist/sphience",
             "index": "src/index.html",
@@ -38,10 +38,7 @@
                 "src/scss"
               ]
             },
-            "scripts": [],
-            "ngxEnv": {
-              "prefix": ""
-            }
+            "scripts": []
           },
           "configurations": {
             "production": {
@@ -71,12 +68,8 @@
           "defaultConfiguration": "production"
         },
         "serve": {
-          "builder": "@ngx-env/builder:dev-server",
-          "options": {
-            "ngxEnv": {
-              "prefix": ""
-            }
-          },
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {},
           "configurations": {
             "production": {
               "browserTarget": "sphience:build:production"
@@ -88,13 +81,13 @@
           "defaultConfiguration": "development"
         },
         "extract-i18n": {
-          "builder": "@ngx-env/builder:extract-i18n",
+          "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
             "browserTarget": "sphience:build"
           }
         },
         "test": {
-          "builder": "@ngx-env/builder:karma",
+          "builder": "@angular-devkit/build-angular:karma",
           "options": {
             "polyfills": [
               "zone.js",

@@ -7,7 +7,7 @@
       </div>
       <div class="login__header flex-column">
         <h2 class="display-md text-semibold" classMd="display-xs">Log in</h2>
-        <p class="text-md text-regular">Welcome back! Please enter your details.</p>
+        <p class="text-md text-regular">The demo account is already filled in. Just sign in.</p>
       </div>
       <div class="login__form flex-column">
         <mat-form-field [hideRequiredMarker]="true">
@@ -26,7 +26,7 @@
         <a href="/">Forgot password</a>
       </div>
       <div class="login__actions flex-column">
-        <app-progress-button type="submit" [loading]="loadingLogin">Sign in</app-progress-button>
+        <app-progress-button type="submit" [loading]="loadingLogin">Sign in with demo account</app-progress-button>
         <button mat-stroked-button type="button" (click)="googleLogin()"><mat-icon svgIcon="google-color" class="google-icon"></mat-icon> Sign in with Google</button>
       </div>
       <div class="login__no-account">

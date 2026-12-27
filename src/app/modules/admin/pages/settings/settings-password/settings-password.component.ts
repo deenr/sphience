@@ -1,10 +1,11 @@
-import { Component, Inject, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Authentication, AUTHENTICATION } from '@core/services/api/authentication/authentication.interface';
-import { ChangePasswordResponse } from '@core/services/api/authentication/supabase-authentication.service';
+import { DialogType } from '@shared/components/stacked-left-dialog/dialog-type.enum';
+import { StackedLeftDialogComponent } from '@shared/components/stacked-left-dialog/stacked-left-dialog.component';
 import { SkeletonType } from '@shared/directives/skeleton/skeleton-type.enum';
 import { PasswordMatchValidator } from '@shared/helper/validator/password-match-validator';
-import { combineLatest, startWith, take } from 'rxjs';
+import { combineLatest, startWith } from 'rxjs';
 
 @Component({
   selector: 'app-settings-password',
@@ -22,7 +23,7 @@ export class SettingsPasswordComponent implements OnInit {
 
   public SkeletonType = SkeletonType;
 
-  public constructor(@Inject(AUTHENTICATION) private readonly authentication: Authentication) {}
+  public constructor(private readonly dialog: MatDialog) {}
 
   public ngOnInit(): void {
     combineLatest([this.passwordForm.controls.currentPassword.valueChanges.pipe(startWith(null)), this.passwordForm.controls.newPassword.valueChanges.pipe(startWith(null))]).subscribe(
@@ -43,26 +44,15 @@ export class SettingsPasswordComponent implements OnInit {
   }
 
   public savePassword(): void {
-    this.passwordForm.markAllAsTouched();
-
-    if (this.passwordForm.valid) {
-      this.savingPassword = true;
-
-      this.authentication
-        .updateUserPassword(this.passwordForm.value.currentPassword, this.passwordForm.value.newPassword)
-        .pipe(take(1))
-        .subscribe({
-          next: () => {
-            this.passwordForm.reset();
-            this.savingPassword = false;
-          },
-          error: (error: any) => {
-            if (error === ChangePasswordResponse.PASSWORD_INCORRECT) {
-              this.passwordForm.controls.currentPassword.setErrors({ incorrect: true });
-            }
-            this.savingPassword = false;
-          }
-        });
-    }
+    this.dialog.open(StackedLeftDialogComponent, {
+      width: '400px',
+      data: {
+        type: DialogType.WARNING,
+        icon: 'lock',
+        title: 'Not available in the demo',
+        description: 'The demo account is shared, so its password cannot be changed.'
+      }
+    });
+    this.passwordForm.reset();
   }
 }

@@ -1,0 +1,30 @@
+
+.demo-note {
+  position: fixed;
+  z-index: 1001;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--demo-note-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  background: #101828;
+  color: white;
+  font-size: 12px;
+  line-height: 14px;
+  text-align: center;
+
+  button {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    padding: 2px 8px;
+    cursor: pointer;
+  }
+}
