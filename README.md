@@ -23,7 +23,7 @@ Sphience is a company website that features news articles about its activities. 
 
 ### Prerequisites
 
-- Node.js 18 or higher
+- Node.js 22
 
 ### Installation
 

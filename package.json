@@ -11,6 +11,9 @@
     "test": "ng test"
   },
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "dependencies": {
     "@angular/animations": "^16.0.3",
     "@angular/cdk": "^16.0.1",
