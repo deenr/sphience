@@ -1,5 +1,14 @@
 # Sphience
 
+> **This is a demo that runs without a backend.** Sphience is no longer connected to a database. Everything you change is saved only in your own browser's local storage.
+
+## 🔑 Demo account
+
+- **Email:** `demo@sphience.example`
+- **Password:** `sphience-demo`
+
+Sign-ups are closed. On your first visit the app copies `src/assets/demo/seed.json` (made-up users and the sample articles) into local storage. The **Reset** button at the bottom of the page starts over.
+
 ## 🚀 About This Project
 
 Sphience is a company website that features news articles about its activities. It includes an admin panel where administrators can manage and create new articles.
@@ -14,14 +23,13 @@ Sphience is a company website that features news articles about its activities. 
 
 ### Prerequisites
 
-- Node.js (v14 or higher recommended)
-- Angular CLI (v13 or higher recommended)
+- Node.js 18 or higher
 
 ### Installation
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/sphience/sphience.git
+   git clone https://github.com/deenr/sphience.git
    ```
 2. **Navigate to the project directory:**
    ```bash
@@ -33,7 +41,7 @@ Sphience is a company website that features news articles about its activities. 
    ```
 4. **Run the development server:**
    ```bash
-   ng serve
+   npm start
    ```
 
 The site will be available at `http://localhost:4200` 🎉
@@ -42,9 +50,8 @@ The site will be available at `http://localhost:4200` 🎉
 
 ### Available Scripts
 
-- `ng serve` - Start the development server
-- `ng build` - Build for production
-- `ng lint` - Lint the codebase
+- `npm start` - Start the development server
+- `npm run build` - Build for production
 - `ng test` - Run unit tests
 
 ## 🎨 Features

@@ -127,3 +127,19 @@ mat-sidenav-container {
 ::selection {
   background: rgba($color-primary-700, 0.5);
 }
+
+// Leaves room for the demo note at the bottom of every page.
+:root {
+  --demo-note-height: 36px;
+}
+
+app-root {
+  display: block;
+  height: calc(100% - var(--demo-note-height));
+  overflow: auto;
+}
+
+mat-sidenav-container[fullscreen] {
+  bottom: var(--demo-note-height) !important;
+  height: auto !important;
+}

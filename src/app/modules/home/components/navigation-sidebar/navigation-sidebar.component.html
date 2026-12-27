@@ -24,8 +24,8 @@
       <li class="text-md text-semibold" routerLink="/contact" (click)="sidenavClose.emit()">Contact</li>
     </ul>
     <div class="content__actions flex-column">
-      <button mat-flat-button color="primary" (click)="goToDashboard()">Sign up</button>
-      <button mat-stroked-button (click)="goToDashboard()">Log in</button>
+      <button mat-flat-button color="primary" routerLink="/register" (click)="sidenavClose.emit()">Sign up</button>
+      <button mat-stroked-button routerLink="/login" (click)="sidenavClose.emit()">Log in</button>
     </div>
   </div>
 </aside>

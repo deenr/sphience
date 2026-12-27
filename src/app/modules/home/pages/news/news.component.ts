@@ -61,7 +61,7 @@ export class NewsComponent implements OnInit {
     this.otherArticles = [...Array(9).keys()].map((index: number) => ({ id: index, title: '', subtitle: '', author: null, published: null, categories: [] } as any));
 
     this.articlesService.getOverview().subscribe((articles: ArticleOverview[]) => {
-      if (articles) {
+      if (articles?.length) {
         this.mainArticle = articles?.shift();
         this.otherArticles = articles;
         this.loadingArticles = false;

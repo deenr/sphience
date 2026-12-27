@@ -31,7 +31,7 @@
       </div>
     </div>
     <mat-divider *ngIf="isMobile" class="footer-divider"></mat-divider>
-    <div *ngIf="!isUserProfileIncomplete()" class="profile-item" [class.compact]="isDesktopSidebarCollapsed()">
+    <div *ngIf="!isUserProfileIncomplete() && user" class="profile-item" [class.compact]="isDesktopSidebarCollapsed()">
       <div class="profile flex-row cursor-pointer">
         <div *ngIf="isDesktopSidebarCollapsed()" class="profile__avatar" [matMenuTriggerFor]="changeContentMenu">
           <mat-icon svgIcon="user"></mat-icon>
